@@ -1,0 +1,77 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import Card from '../../components/Card.astro';
+import { getMovies, paginate } from '../../utils/catalog';
+import type { CatalogItem } from '../../utils/catalog';
+
+export async function getStaticPaths() {
+  const items = [...getMovies()].sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
+  const pages = paginate(items);
+  return [
+    ...pages.map((page, i) => ({
+      params: i === 0 ? { page: undefined } : { page: String(i + 1) },
+      props: { items: page, page: i + 1, total: pages.length },
+    })),
+  ];
+}
+
+const { items, page, total } = Astro.props as { items: CatalogItem[]; page: number; total: number };
+const base = '/filmy/';
+const urlFor = (p: number) => (p === 1 ? base : `${base}page/${p}/`);
+const title = page === 1
+  ? 'Смотреть фильмы онлайн бесплатно в HD — каталог фильмов | IVI HD'
+  : `Фильмы в HD — страница ${page} | IVI HD`;
+const description = page === 1
+  ? 'Каталог фильмов IVI HD (иви): тысячи фильмов в HD-качестве с рейтингами Кинопоиска и IMDb, описаниями и ссылками, где смотреть онлайн бесплатно. 3 дня полного доступа — без карты.'
+  : `Каталог фильмов в HD-качестве, страница ${page}. Описания, рейтинги и площадки для просмотра на IVI HD.`;
+---
+
+<PageLayout
+  title={title}
+  description={description}
+  prevUrl={page > 1 ? urlFor(page - 1) : undefined}
+  nextUrl={page < total ? urlFor(page + 1) : undefined}
+>
+  <div class="mx-auto max-w-7xl px-4 py-10">
+    <h1 class="text-3xl font-extrabold md:text-4xl">Фильмы в HD</h1>
+    <p class="mt-2 max-w-2xl text-gray-400">
+      Каталог фильмов IVI HD: рейтинги, описания и все площадки, где смотреть онлайн бесплатно.
+      Всего в базе: {total * 60 > 12000 ? 'более 12 000' : 'тысячи'} фильмов.
+    </p>
+
+    <div class="mt-8 grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
+      {items.map((item, i) => <Card item={item} eager={i < 8} />)}
+    </div>
+
+    <nav class="mt-10 flex items-center justify-center gap-2" aria-label="Пагинация">
+      {page > 1 && (
+        <a href={urlFor(page - 1)} class="rounded-lg bg-ink-800 px-4 py-2 text-sm font-medium hover:bg-ink-700">
+          ← Назад
+        </a>
+      )}
+      {Array.from({ length: Math.min(7, total) }, (_, i) => {
+        let p: number;
+        if (total <= 7) p = i + 1;
+        else if (page <= 4) p = i + 1;
+        else if (page >= total - 3) p = total - 6 + i;
+        else p = page - 3 + i;
+        return p;
+      }).map((p) => (
+        <a
+          href={urlFor(p)}
+          class:list={[
+            'rounded-lg px-4 py-2 text-sm font-medium',
+            p === page ? 'bg-brand-600 text-white' : 'bg-ink-800 text-gray-300 hover:bg-ink-700',
+          ]}
+        >
+          {p}
+        </a>
+      ))}
+      {page < total && (
+        <a href={urlFor(page + 1)} class="rounded-lg bg-ink-800 px-4 py-2 text-sm font-medium hover:bg-ink-700">
+          Вперёд →
+        </a>
+      )}
+    </nav>
+  </div>
+</PageLayout>

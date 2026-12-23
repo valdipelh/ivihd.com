@@ -1,0 +1,126 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Row from '../components/Row.astro';
+import SakhTvPromo from '../components/SakhTvPromo.astro';
+import { getMovies, getSerials, getCollections, topRated, newest } from '../utils/catalog';
+
+const movies = getMovies();
+const serials = getSerials();
+const collections = getCollections();
+
+const topMovies = topRated(movies, 16);
+const topSerials = topRated(serials, 16);
+const newMovies = newest(movies, 16);
+const newSerials = newest(serials, 16);
+const featured = topRated(movies, 1)[0] ?? movies[0];
+const topCollections = [...collections].sort((a, b) => (b.movies.length + b.serials.length) - (a.movies.length + a.serials.length)).slice(0, 8);
+
+const title = 'IVI HD — смотреть фильмы и сериалы онлайн бесплатно | иви 3 дня бесплатно';
+const description = 'IVI HD (иви, іві) — каталог из 20 000+ фильмов и сериалов в HD: рейтинги Кинопоиска и IMDb, описания и все площадки, где смотреть онлайн. Спецпредложение: 3 дня бесплатно без карты и VPN.';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'IVI HD',
+    alternateName: 'ivihd.com',
+    url: 'https://ivihd.com',
+    description,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'IVI HD',
+    url: 'https://ivihd.com',
+    logo: 'https://ivihd.com/platforms/IVI.png',
+  },
+];
+---
+
+<PageLayout title={title} description={description} jsonLd={jsonLd}>
+  {featured && (
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0">
+        {featured.backdrop && (
+          <img src={featured.backdrop} alt="" width="960" height="540" class="h-full w-full object-cover opacity-30" fetchpriority="high" />
+        )}
+        <div class="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/85 to-ink-950/40"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-ink-950 to-transparent"></div>
+      </div>
+      <div class="relative mx-auto max-w-7xl px-4 py-16 md:py-24">
+        <p class="mb-3 inline-block rounded-full bg-brand-600/20 px-4 py-1 text-sm font-semibold text-brand-400">
+          IVI HD — онлайн-каталог в стиле иви
+        </p>
+        <h1 class="max-w-3xl text-4xl font-extrabold leading-tight md:text-6xl">
+          Смотреть фильмы и сериалы на <span class="text-brand-500">IVI HD</span> — HD, без VPN
+        </h1>
+        <p class="mt-4 max-w-2xl text-lg text-gray-300">
+          Более 20 000 фильмов и сериалов в HD-качестве: рейтинги Кинопоиска и IMDb, описания
+          и все площадки, где смотреть онлайн. Спецпредложение от IVI HD —
+          <strong class="text-white"> 3 дня полного доступа бесплатно</strong>, без карты и без VPN.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="/filmy/" class="rounded-full bg-brand-600 px-8 py-3 font-bold text-white shadow-lg shadow-brand-600/30 transition-transform hover:scale-105">
+            🎬 Каталог фильмов
+          </a>
+          <a href="/serialy/" class="rounded-full bg-white/10 px-8 py-3 font-bold text-white backdrop-blur transition-colors hover:bg-white/20">
+            📺 Каталог сериалов
+          </a>
+          <a href="/sakhtv/" class="rounded-full border border-brand-500/50 px-8 py-3 font-bold text-brand-400 transition-colors hover:bg-brand-600/10">
+            3 дня бесплатно →
+          </a>
+        </div>
+        <div class="mt-10 flex flex-wrap gap-6 text-sm text-gray-400">
+          <span>📚 12 000+ фильмов</span>
+          <span>📺 8 000+ сериалов</span>
+          <span>★ Рейтинги КП и IMDb</span>
+          <span>🖥 Все площадки просмотра</span>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {newMovies.length > 0 && <Row title="🔥 Новинки фильмов" items={newMovies} href="/filmy/" hrefLabel="Все фильмы" />}
+  {newSerials.length > 0 && <Row title="📺 Новинки сериалов" items={newSerials} href="/serialy/" hrefLabel="Все сериалы" />}
+
+  <div class="mx-auto max-w-7xl px-4 py-8">
+    <SakhTvPromo />
+  </div>
+
+  {topMovies.length > 0 && <Row title="⭐ Лучшие фильмы по рейтингу" items={topMovies} href="/filmy/" hrefLabel="Все фильмы" />}
+  {topSerials.length > 0 && <Row title="🏆 Лучшие сериалы по рейтингу" items={topSerials} href="/serialy/" hrefLabel="Все сериалы" />}
+
+  <section class="mx-auto max-w-7xl px-4 py-8">
+    <h2 class="mb-4 text-2xl font-bold">Коллекции и подборки</h2>
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {topCollections.map((c) => (
+        <a href={`/podborki/${c.slug}/`} class="card-hover rounded-xl border border-white/10 bg-ink-800 p-5 hover:border-brand-500/50">
+          <h3 class="font-semibold text-gray-100">{c.title}</h3>
+          <p class="mt-1 text-sm text-gray-500">{c.movies.length + c.serials.length} тайтлов</p>
+        </a>
+      ))}
+    </div>
+    <a href="/podborki/" class="mt-4 inline-block text-sm font-medium text-brand-400 hover:text-brand-300">
+      Все подборки →
+    </a>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-8">
+    <div class="rounded-2xl bg-ink-900 p-6 md:p-8">
+      <h2 class="text-2xl font-bold">Что такое IVI HD (иви, іві)?</h2>
+      <div class="mt-4 grid gap-4 text-sm leading-relaxed text-gray-300 md:grid-cols-2">
+        <p>
+          <strong>IVI HD</strong> — современный каталог кино: фильмы и сериалы в HD-качестве с честными
+          рейтингами Кинопоиска и IMDb, краткими описаниями и удобной навигацией по жанровым подборкам.
+          Мы не размещаем видео — помогаем быстро понять, стоит ли смотреть тайтл, и подсказываем,
+          где он доступен онлайн.
+        </p>
+        <p>
+          Для каждого фильма и сериала на IVI HD (ивихд) собраны все популярные площадки для просмотра:
+          SakhTV.Club, Кинопоиск и другие сервисы. Хотите смотреть без рекламы, без VPN и без привязки
+          карты — воспользуйтесь спецпредложением: <a href="/sakhtv/" class="text-brand-400 underline underline-offset-2">3 дня полного доступа бесплатно</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</PageLayout>

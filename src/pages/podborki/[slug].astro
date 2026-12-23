@@ -1,0 +1,44 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import Card from '../../components/Card.astro';
+import { getCollections } from '../../utils/catalog';
+
+export async function getStaticPaths() {
+  const collections = getCollections();
+  return collections.map((c) => ({ params: { slug: c.slug }, props: { collection: c } }));
+}
+
+const { collection } = Astro.props;
+const items = [...collection.movies, ...collection.serials];
+const title = `${collection.title} — подборка фильмов и сериалов | IVI HD`;
+const description = `${collection.title}: ${items.length} ${items.length % 10 === 1 && items.length % 100 !== 11 ? 'тайтл' : 'тайтлов'} с рейтингами и ссылками, где смотреть онлайн в HD. Подборка на IVI HD (иви).`;
+
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: collection.title,
+  numberOfItems: items.length,
+  itemListElement: items.slice(0, 30).map((it, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: new URL(it.path, Astro.site).href,
+    name: it.title,
+  })),
+}];
+---
+
+<PageLayout title={title} description={description} jsonLd={jsonLd}>
+  <div class="mx-auto max-w-7xl px-4 py-10">
+    <nav class="mb-4 text-sm text-gray-400" aria-label="Хлебные крошки">
+      <a href="/" class="hover:text-white">Главная</a> /
+      <a href="/podborki/" class="hover:text-white">Подборки</a> /
+      <span class="text-gray-300">{collection.title}</span>
+    </nav>
+    <h1 class="text-3xl font-extrabold md:text-4xl">{collection.title}</h1>
+    <p class="mt-2 text-gray-400">{items.length} тайтлов в подборке — смотрите онлайн в HD-качестве.</p>
+
+    <div class="mt-8 grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
+      {items.map((item, i) => <Card item={item} eager={i < 8} />)}
+    </div>
+  </div>
+</PageLayout>

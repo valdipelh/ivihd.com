@@ -1,0 +1,20 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+---
+
+<PageLayout
+  title="Страница не найдена — 404 | IVI HD"
+  description="Страница не найдена. Вернитесь на главную IVI HD — каталог фильмов и сериалов в HD."
+  noindex
+>
+  <section class="mx-auto max-w-3xl px-4 py-24 text-center">
+    <p class="text-7xl font-extrabold text-brand-500">404</p>
+    <h1 class="mt-4 text-2xl font-bold">Страница не найдена</h1>
+    <p class="mt-2 text-gray-400">Возможно, страница переехала или её никогда не существовало.</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-4">
+      <a href="/" class="rounded-full bg-brand-600 px-6 py-3 font-bold text-white hover:bg-brand-700">На главную</a>
+      <a href="/filmy/" class="rounded-full bg-ink-800 px-6 py-3 font-bold text-white hover:bg-ink-700">Каталог фильмов</a>
+      <a href="/serialy/" class="rounded-full bg-ink-800 px-6 py-3 font-bold text-white hover:bg-ink-700">Каталог сериалов</a>
+    </div>
+  </section>
+</PageLayout>

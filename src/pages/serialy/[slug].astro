@@ -1,0 +1,184 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import SakhTvPromo from '../../components/SakhTvPromo.astro';
+import Card from '../../components/Card.astro';
+import { getWatchLinks, getSakhTvUrl, getSerials, pickRelated, type CatalogItem } from '../../utils/catalog';
+
+export async function getStaticPaths() {
+  const items = getSerials();
+  return items.map((item, i) => ({
+    params: { slug: item.slug },
+    props: { item, related: pickRelated(items, i) },
+  }));
+}
+
+const { item, related } = Astro.props as { item: CatalogItem; related: CatalogItem[] };
+const watchLinks = getWatchLinks(item);
+const sakhUrl = getSakhTvUrl(item);
+const isSerial = item.kind === 'serial';
+const yearStr = item.year ? ` (${item.year})` : '';
+const title = `${item.title}${yearStr} — смотреть онлайн бесплатно в HD | IVI HD`;
+const description = item.overviewShort
+  ? `${item.title}${yearStr}: ${item.overviewShort} Рейтинг ${item.rating}. Где смотреть ${isSerial ? 'сериал' : 'фильм'} онлайн — на IVI HD, 3 дня бесплатно.`
+  : `${item.title}${yearStr} — ${isSerial ? 'сериал' : 'фильм'} смотреть онлайн. Рейтинг, описание и все площадки для просмотра на IVI HD.`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': isSerial ? 'TVSeries' : 'Movie',
+    name: item.title,
+    alternateName: item.titleEn || undefined,
+    image: item.poster || undefined,
+    description: item.overview || undefined,
+    datePublished: item.year ? `${item.year}` : undefined,
+    url: new URL(item.path, Astro.site).href,
+    ...(item.rating ? {
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: item.rating,
+        bestRating: 10,
+        worstRating: 1,
+      },
+    } : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Главная', item: new URL('/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: isSerial ? 'Сериалы' : 'Фильмы', item: new URL(isSerial ? '/serialy/' : '/filmy/', Astro.site).href },
+      { '@type': 'ListItem', position: 3, name: item.title },
+    ],
+  },
+];
+---
+
+<PageLayout title={title} description={description} image={item.poster ?? undefined} jsonLd={jsonLd}>
+  <div class="relative">
+    <div class="absolute inset-0 h-[420px] overflow-hidden">
+      {item.backdrop && (
+        <img src={item.backdrop} alt="" width="960" height="540" class="h-full w-full object-cover opacity-25" fetchpriority="high" />
+      )}
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-ink-950/70 to-ink-950"></div>
+    </div>
+
+    <div class="relative mx-auto max-w-7xl px-4 pb-8 pt-10">
+      <nav class="mb-6 text-sm text-gray-400" aria-label="Хлебные крошки">
+        <a href="/" class="hover:text-white">Главная</a> /
+        <a href={isSerial ? '/serialy/' : '/filmy/'} class="hover:text-white">{isSerial ? 'Сериалы' : 'Фильмы'}</a> /
+        <span class="text-gray-300">{item.title}</span>
+      </nav>
+
+      <div class="grid gap-8 md:grid-cols-[300px,1fr]">
+        <div>
+          <div class="overflow-hidden rounded-2xl bg-ink-800 shadow-2xl">
+            {item.poster ? (
+              <img src={item.poster} alt={`Постер: ${item.title}`} width="396" height="594" class="w-full" fetchpriority="high" />
+            ) : (
+              <div class="flex aspect-[2/3] items-center justify-center p-6 text-center text-gray-500">{item.title}</div>
+            )}
+          </div>
+
+          <div class="mt-4 space-y-2 text-sm">
+            {item.kpRating && (
+              <div class="flex items-center justify-between rounded-lg bg-ink-800 px-4 py-2">
+                <span class="text-gray-400">Кинопоиск</span>
+                <span class="font-bold text-amber-400">★ {item.kpRating.toFixed(1)}</span>
+              </div>
+            )}
+            {item.imdbRating && (
+              <div class="flex items-center justify-between rounded-lg bg-ink-800 px-4 py-2">
+                <span class="text-gray-400">IMDb</span>
+                <span class="font-bold text-amber-400">★ {item.imdbRating.toFixed(1)}</span>
+              </div>
+            )}
+            {item.year && (
+              <div class="flex items-center justify-between rounded-lg bg-ink-800 px-4 py-2">
+                <span class="text-gray-400">Год</span>
+                <span class="font-semibold">{item.year}</span>
+              </div>
+            )}
+            <div class="flex items-center justify-between rounded-lg bg-ink-800 px-4 py-2">
+              <span class="text-gray-400">Тип</span>
+              <span class="font-semibold">{isSerial ? 'Сериал' : 'Фильм'}</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h1 class="text-3xl font-extrabold md:text-4xl">
+            {item.title}{yearStr} — смотреть онлайн
+          </h1>
+          {item.titleEn && item.titleEn !== item.title && (
+            <p class="mt-1 text-lg text-gray-400">{item.titleEn}</p>
+          )}
+
+          <div class="mt-4 flex flex-wrap gap-2">
+            {item.rating && (
+              <span class="rounded-full bg-amber-500/15 px-3 py-1 text-sm font-bold text-amber-400">★ {item.rating.toFixed(1)}</span>
+            )}
+            {item.year && (
+              <span class="rounded-full bg-white/10 px-3 py-1 text-sm text-gray-300">{item.year}</span>
+            )}
+            <span class="rounded-full bg-white/10 px-3 py-1 text-sm text-gray-300">{isSerial ? 'Сериал' : 'Фильм'}</span>
+          </div>
+
+          <div class="mt-6">
+            <h2 class="mb-2 text-lg font-bold">Смотреть «{item.title}» онлайн</h2>
+            <a
+              href={sakhUrl}
+              target="_blank"
+              rel="noopener nofollow"
+              class="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-brand-400 px-6 py-4 text-base font-bold text-white shadow-lg shadow-brand-600/30 transition-transform hover:scale-[1.02]"
+            >
+              🎬 SakhTV.Club — 3 дня бесплатно
+            </a>
+            <p class="mt-2 text-center text-xs text-gray-500">
+              Без карты и VPN · HD и 4K · без рекламы
+            </p>
+          </div>
+
+          <div class="mt-6">
+            <h2 class="mb-3 text-lg font-bold">Все площадки для просмотра</h2>
+            <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+              {watchLinks.map((l) => (
+                <a
+                  href={l.url}
+                  target="_blank"
+                  rel="noopener nofollow"
+                  class="flex items-center gap-2 rounded-lg border border-white/10 bg-ink-800/80 px-3 py-2.5 text-sm font-medium text-gray-200 transition-colors hover:border-brand-500/50 hover:bg-ink-700 hover:text-white"
+                >
+                  <span class="h-2.5 w-2.5 shrink-0 rounded-full" style={`background:${l.color}`}></span>
+                  <span class="truncate">{l.name}</span>
+                </a>
+              ))}
+            </div>
+            <p class="mt-2 text-xs text-gray-500">
+              Ссылки ведут на сторонние ресурсы. ivihd.com не хранит и не транслирует видеофайлы.
+            </p>
+          </div>
+
+          {item.overview && (
+            <div class="mt-8">
+              <h2 class="mb-2 text-lg font-bold">Описание</h2>
+              <p class="leading-relaxed text-gray-300">{item.overview}</p>
+            </div>
+          )}
+
+          <div class="mt-8">
+            <SakhTvPromo compact />
+          </div>
+        </div>
+      </div>
+
+      {related && related.length > 0 && (
+        <div class="mt-12">
+          <h2 class="mb-4 text-2xl font-bold">Похожее в HD</h2>
+          <div class="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
+            {related.map((r) => <Card item={r} />)}
+          </div>
+        </div>
+      )}
+    </div>
+  </div>
+</PageLayout>

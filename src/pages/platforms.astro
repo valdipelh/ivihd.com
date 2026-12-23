@@ -1,0 +1,89 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+
+const title = 'Где смотреть фильмы и сериалы онлайн — все площадки | IVI HD';
+const description = 'Все площадки для просмотра фильмов и сериалов онлайн: IVI, SakhTV, Кинопоиск, Okko, Netflix и другие. Сравнение сервисов и 3 дня бесплатно — на IVI HD.';
+
+const platforms = [
+  { logo: '/platforms/IVI.png', name: 'IVI', desc: 'Онлайн-кинотеатр с большой библиотекой русских и зарубежных фильмов и сериалов, есть бесплатные.', url: 'https://www.ivi.ru/', official: true },
+  { logo: '/platforms/Кинопоиск HD.png', name: 'Кинопоиск', desc: 'Крупнейший российский онлайн-кинотеатр: новинки, сериалы, рейтинги.', url: 'https://www.kinopoisk.ru/', official: true },
+  { logo: '/platforms/Okko.jpg', name: 'Okko', desc: 'Фильмы и сериалы, спорт, новинки проката и эксклюзивы.', url: 'https://okko.tv/', official: true },
+  { logo: '/platforms/Premier.png', name: 'Premier', desc: 'Русские сериалы ТНТ, ТВ-3 и других каналов — originals и новинки.', url: 'https://premier.one/', official: true },
+  { logo: '/platforms/START.jpg', name: 'START', desc: 'Российский сервис с оригинальными сериалами и фильмами.', url: 'https://start.ru/', official: true },
+  { logo: '/platforms/Wink.png', name: 'Wink', desc: 'Видеосервис Ростелекома: кино, сериалы, ТВ-каналы.', url: 'https://wink.ru/', official: true },
+  { logo: '/platforms/Амедиатека.png', name: 'Амедиатека', desc: 'Зарубежные сериалы HBO, AMC и других студий сразу после эфира.', url: 'https://amediateka.ru/', official: true },
+  { logo: '/platforms/Netflix.png', name: 'Netflix', desc: 'Мировой лидер стриминга: оригинальные сериалы и фильмы (в РФ требует VPN).', url: 'https://www.netflix.com/', official: true },
+  { logo: '/platforms/Amazon Prime Video.jpg', name: 'Prime Video', desc: 'Видеосервис Amazon с оригинальным контентом (в РФ требует VPN).', url: 'https://www.primevideo.com/', official: true },
+  { logo: '/platforms/Apple TV+.png', name: 'Apple TV+', desc: 'Оригинальные сериалы и фильмы Apple (в РФ требует VPN).', url: 'https://tv.apple.com/', official: true },
+  { logo: '/platforms/Disney+.webp', name: 'Disney+', desc: 'Marvel, Star Wars, Pixar и Disney Classic (в РФ требует VPN).', url: 'https://www.disneyplus.com/', official: true },
+];
+
+const catalogPlatforms = [
+  { logo: '/platforms/Rezka.png', name: 'Rezka' },
+  { logo: '/platforms/HDrezka.webp', name: 'HDrezka' },
+  { logo: '/platforms/Baskino.webp', name: 'Baskino' },
+  { logo: '/platforms/Gidonline.png', name: 'Gidonline' },
+  { logo: '/platforms/Kinogo.jpg', name: 'Kinogo' },
+  { logo: '/platforms/Kinokrad.jpg', name: 'Kinokrad' },
+  { logo: '/platforms/LordFilm.png', name: 'LordFilm' },
+  { logo: '/platforms/Zetflix.png', name: 'Zetflix' },
+  { logo: '/platforms/Seasonvar.png', name: 'Seasonvar' },
+  { logo: '/platforms/Zona.png', name: 'Zona' },
+  { logo: '/platforms/Кинопаб.webp', name: 'Кинопаб' },
+  { logo: '/platforms/Soap4.me.png', name: 'Soap4.me' },
+  { logo: '/platforms/Lampa.png', name: 'Lampa' },
+  { logo: '/platforms/LazyMedia Deluxe.webp', name: 'LazyMedia Deluxe' },
+  { logo: '/platforms/Filmix.png', name: 'Filmix' },
+  { logo: '/platforms/SerialZona.jpg', name: 'SerialZona' },
+  { logo: '/platforms/SeriesCast.png', name: 'SeriesCast' },
+  { logo: '/platforms/VseSeriali.jpg', name: 'VseSeriali' },
+];
+---
+
+<PageLayout title={title} description={description}>
+  <div class="mx-auto max-w-7xl px-4 py-10">
+    <h1 class="text-3xl font-extrabold md:text-4xl">Где смотреть фильмы и сериалы онлайн</h1>
+    <p class="mt-2 max-w-2xl text-gray-400">
+      IVI HD не размещает видео — мы подсказываем, где легально смотреть. Для каждого тайтла
+      в каталоге есть кнопки со всеми доступными площадками.
+    </p>
+
+    <div class="mt-6 rounded-2xl bg-gradient-to-br from-brand-700 via-brand-600 to-red-800 p-6 text-white md:p-8">
+      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div>
+          <h2 class="text-xl font-bold">Спецпредложение IVI HD: SakhTV.Club</h2>
+          <p class="mt-1 text-sm text-white/85">
+            3 дня полного доступа бесплатно — без карты и VPN. HD/4K, без рекламы, новинки кино и сериалы.
+          </p>
+        </div>
+        <a href="https://sakhtv.club/" target="_blank" rel="noopener" class="shrink-0 rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-700 shadow-lg transition-transform hover:scale-105">
+          🎬 3 дня бесплатно
+        </a>
+      </div>
+    </div>
+
+    <h2 class="mt-10 text-2xl font-bold">Официальные онлайн-кинотеатры</h2>
+    <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {platforms.map((p) => (
+        <a href={p.url} target="_blank" rel="noopener" class="card-hover flex items-center gap-4 rounded-xl border border-white/10 bg-ink-800 p-4 hover:border-brand-500/50">
+          <img src={p.logo} alt={p.name} width="48" height="48" class="h-12 w-12 rounded-lg bg-white/5 object-contain p-1" loading="lazy" />
+          <div>
+            <h3 class="font-semibold">{p.name}</h3>
+            <p class="text-xs text-gray-500">{p.desc}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <h2 class="mt-10 text-2xl font-bold">Другие видеосервисы и плееры</h2>
+    <p class="mt-1 text-sm text-gray-500">Сервисы, встречающиеся в каталогах; доступность зависит от региона.</p>
+    <div class="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6">
+      {catalogPlatforms.map((p) => (
+        <div class="flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-ink-800 p-4 text-center">
+          <img src={p.logo} alt={p.name} width="48" height="48" class="h-12 w-12 rounded-lg bg-white/5 object-contain p-1" loading="lazy" />
+          <span class="text-xs font-medium text-gray-300">{p.name}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</PageLayout>

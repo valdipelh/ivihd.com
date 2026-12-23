@@ -1,0 +1,25 @@
+---
+import Card from './Card.astro';
+import type { CatalogItem } from '../utils/catalog';
+interface Props {
+  title: string;
+  items: CatalogItem[];
+  href?: string;
+  hrefLabel?: string;
+}
+const { title, items, href, hrefLabel = 'Смотреть все' } = Astro.props;
+---
+
+<section class="mx-auto max-w-7xl px-4 py-8">
+  <div class="mb-4 flex items-end justify-between">
+    <h2 class="text-2xl font-bold">{title}</h2>
+    {href && (
+      <a href={href} class="text-sm font-medium text-brand-400 hover:text-brand-300">
+        {hrefLabel} →
+      </a>
+    )}
+  </div>
+  <div class="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
+    {items.map((item, i) => <Card item={item} eager={i < 8} />)}
+  </div>
+</section>

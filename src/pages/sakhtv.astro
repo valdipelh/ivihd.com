@@ -1,0 +1,136 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+
+const title = 'IVI 3 дня бесплатно: как смотреть фильмы и сериалы в HD без карты | IVI HD';
+const description = 'Как получить 3 дня полного доступа к онлайн-кинотеатру SakhTV.Club бесплатно: без банковской карты и VPN. Пошаговая инструкция, промокоды и тарифы от IVI HD.';
+
+const steps = [
+  { n: 1, title: 'Зарегистрируйтесь на sakhtv.club', text: 'Откройте сайт, нажмите «Регистрация», введите e-mail и пароль. Это занимает около 30 секунд.' },
+  { n: 2, title: 'Подтвердите e-mail', text: 'Проверьте почту и перейдите по ссылке подтверждения.' },
+  { n: 3, title: 'Подключите Telegram-бота SakhTV', text: 'Откройте бота в Telegram и привяжите аккаунт. После подключения бот выдаёт 3 дня полного доступа бесплатно — без карты.' },
+  { n: 4, title: 'Смотрите фильмы и сериалы в HD', text: 'Полный доступ ко всему каталогу: новинки, сериалы, 4K. Без рекламы и без VPN.' },
+];
+
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'Как получить 3 дня SakhTV бесплатно',
+  description: 'Пошаговая инструкция: 3 дня полного доступа к онлайн-кинотеатру SakhTV.Club без банковской карты',
+  step: steps.map((s) => ({
+    '@type': 'HowToStep',
+    position: s.n,
+    name: s.title,
+    text: s.text,
+  })),
+}];
+---
+
+<PageLayout title={title} description={description} jsonLd={jsonLd}>
+  <section class="relative overflow-hidden border-b border-white/10">
+    <div class="absolute inset-0 bg-gradient-to-br from-brand-700/30 via-ink-950 to-ink-950"></div>
+    <div class="relative mx-auto max-w-4xl px-4 py-16 text-center md:py-20">
+      <p class="mb-3 inline-block rounded-full bg-brand-600/20 px-4 py-1 text-sm font-semibold text-brand-400">
+        Спецпредложение от IVI HD
+      </p>
+      <h1 class="text-3xl font-extrabold md:text-5xl">IVI 3 дня бесплатно — без карты и VPN</h1>
+      <p class="mx-auto mt-4 max-w-2xl text-lg text-gray-300">
+        Онлайн-кинотеатр без рекламы с библиотекой фильмов и сериалов в HD и 4K.
+        Полный доступ на 3 дня — достаточно регистрации и Telegram-бота. Банковская карта не нужна.
+      </p>
+      <a
+        href="https://sakhtv.club/"
+        target="_blank"
+        rel="noopener"
+        class="mt-8 inline-block rounded-full bg-gradient-to-r from-brand-600 to-brand-400 px-10 py-4 text-lg font-bold text-white shadow-xl shadow-brand-600/30 transition-transform hover:scale-105"
+      >
+        🎬 Получить 3 дня бесплатно
+      </a>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-4xl px-4 py-12">
+    <h2 class="text-2xl font-bold">Как получить бесплатный доступ</h2>
+    <ol class="mt-6 space-y-4">
+      {steps.map((s) => (
+        <li class="flex gap-4 rounded-2xl border border-white/10 bg-ink-800 p-5">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-600 font-bold text-white">{s.n}</span>
+          <div>
+            <h3 class="font-semibold">{s.title}</h3>
+            <p class="mt-1 text-sm text-gray-400">{s.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      <div class="rounded-2xl bg-ink-900 p-6">
+        <h2 class="text-lg font-bold">Что даёт SakhTV</h2>
+        <ul class="mt-3 space-y-2 text-sm text-gray-300">
+          <li>✅ Новинки кино и сериалы, включая зарубежные релизы</li>
+          <li>✅ HD / Full HD, на отдельных позициях 4K</li>
+          <li>✅ Без рекламы и без VPN</li>
+          <li>✅ Веб, Android-приложение и Smart TV</li>
+          <li>✅ Личная библиотека с прогрессом просмотра</li>
+        </ul>
+      </div>
+      <div class="rounded-2xl bg-ink-900 p-6">
+        <h2 class="text-lg font-bold">Сравнение с официальными сервисами</h2>
+        <table class="mt-3 w-full text-sm text-gray-300">
+          <thead>
+            <tr class="text-left text-gray-500">
+              <th class="pb-2 font-medium"></th>
+              <th class="pb-2 font-medium">SakhTV</th>
+              <th class="pb-2 font-medium">IVI и др.</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/5">
+            <tr><td class="py-2">Карта для триала</td><td class="py-2 font-bold text-green-400">Не нужна</td><td class="py-2">Нужна</td></tr>
+            <tr><td class="py-2">Цена подписки</td><td class="py-2 font-bold text-green-400">0–300 ₽/мес</td><td class="py-2">499–899 ₽/мес</td></tr>
+            <tr><td class="py-2">Реклама</td><td class="py-2 font-bold text-green-400">Нет</td><td class="py-2">Нет в платной</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="mt-10 rounded-2xl border border-amber-500/20 bg-amber-500/5 p-6">
+      <h2 class="text-lg font-bold text-amber-400">💡 Промокоды</h2>
+      <p class="mt-2 text-sm text-gray-300">
+        Время от времени SakhTV публикует промокоды с более длинным бесплатным периодом для новых
+        пользователей. Активируются в личном кабинете в разделе «Промокод». Свежие коды ищите
+        в официальном сообществе VK и Telegram-канале SakhTV.
+      </p>
+    </div>
+
+    <div class="mt-10 rounded-2xl bg-ink-900 p-6">
+      <h2 class="text-lg font-bold">Частые вопросы</h2>
+      <div class="mt-4 space-y-4 text-sm">
+        <div>
+          <h3 class="font-semibold text-gray-100">Что будет после бесплатного периода?</h3>
+          <p class="mt-1 text-gray-400">Доступ закроется. Деньги не спишутся — карта не привязана. Чтобы продолжить, оформите платную подписку.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-100">На каких устройствах работает?</h3>
+          <p class="mt-1 text-gray-400">Веб-версия на любой ОС, Android-приложение и приложения для Smart TV.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-100">Это безопасно?</h3>
+          <p class="mt-1 text-gray-400">Да: регистрация и Telegram-бот не требуют банковских данных.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10 text-center">
+      <a
+        href="https://sakhtv.club/"
+        target="_blank"
+        rel="noopener"
+        class="inline-block rounded-full bg-gradient-to-r from-brand-600 to-brand-400 px-10 py-4 text-lg font-bold text-white shadow-xl shadow-brand-600/30 transition-transform hover:scale-105"
+      >
+        🎬 Перейти на sakhtv.club
+      </a>
+      <p class="mt-3 text-xs text-gray-500">
+        Условия и цены могут меняться — сверяйтесь с официальным сайтом sakhtv.club
+      </p>
+    </div>
+  </section>
+</PageLayout>

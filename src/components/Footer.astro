@@ -1,0 +1,33 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-16 border-t border-white/10 bg-ink-900">
+  <div class="mx-auto max-w-7xl px-4 py-10">
+    <div class="flex flex-col gap-8 md:flex-row md:justify-between">
+      <div class="max-w-sm">
+        <div class="flex items-center gap-2">
+          <img src="/platforms/IVI.png" alt="IVI HD" width="32" height="32" class="rounded-lg bg-white/5 p-0.5 object-contain" />
+          <span class="text-lg font-extrabold">IVI<span class="text-brand-500"> HD</span></span>
+        </div>
+        <p class="mt-3 text-sm text-gray-400">
+          IVI HD (иви, іві) — каталог фильмов и сериалов в HD-качестве: описания, рейтинги,
+          ссылки на площадки для просмотра и спецпредложение — 3 дня бесплатно.
+        </p>
+      </div>
+      <nav class="grid grid-cols-2 gap-x-12 gap-y-2 text-sm" aria-label="Навигация в подвале">
+        <a href="/filmy/" class="text-gray-400 hover:text-white">Фильмы</a>
+        <a href="/serialy/" class="text-gray-400 hover:text-white">Сериалы</a>
+        <a href="/podborki/" class="text-gray-400 hover:text-white">Подборки</a>
+        <a href="/platforms/" class="text-gray-400 hover:text-white">Где смотреть</a>
+        <a href="/sakhtv/" class="text-gray-400 hover:text-white">3 дня бесплатно</a>
+        <a href="/404" class="text-gray-400 hover:text-white">Карта сайта</a>
+      </nav>
+    </div>
+    <p class="mt-8 border-t border-white/10 pt-6 text-xs text-gray-500">
+      © {year} IVI HD (ivihd.com). ivihd.com — независимый каталог, не аффилирован с онлайн-кинотеатром ivi.ru.
+      Сайт не размещает и не транслирует видео, а лишь помогает найти, где легально смотреть
+      фильмы и сериалы онлайн. Все права на контент принадлежат их правообладателям.
+    </p>
+  </div>
+</footer>
